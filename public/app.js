@@ -50,6 +50,105 @@
     });
   }
 
+  // Background track controller ("Midnight Access Granted")
+  const SOUND_KEY = "nulltty.sound";
+  const TRACK_NAME = "Midnight Access Granted";
+  const bgAudio = new Audio("/audio/midnight-access-granted.m4a");
+  bgAudio.loop = true;
+  bgAudio.preload = "metadata";
+  bgAudio.volume = 0.35;
+
+  let savedSound = null;
+  try {
+    savedSound = localStorage.getItem(SOUND_KEY);
+  } catch (_) {}
+  let userMuted = savedSound === "off";
+
+  const soundBtns = document.querySelectorAll("#sound-toggle");
+
+  function isSoundPlaying() {
+    return !bgAudio.paused && !bgAudio.muted;
+  }
+
+  function syncSoundUI() {
+    const on = isSoundPlaying();
+    soundBtns.forEach((btn) => {
+      btn.setAttribute("data-sound", on ? "on" : "off");
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute(
+        "aria-label",
+        on ? "Mute background track" : "Play background track"
+      );
+      const label = btn.querySelector(".sound-label");
+      if (label) label.textContent = on ? "sound: on" : "sound: off";
+    });
+  }
+
+  function onFirstGesture(e) {
+    if (e.target && e.target.closest && e.target.closest("#sound-toggle")) {
+      return;
+    }
+    if (!userMuted) {
+      startAudio();
+    }
+  }
+
+  function removeUnlockListeners() {
+    document.removeEventListener("pointerdown", onFirstGesture);
+    document.removeEventListener("keydown", onFirstGesture);
+  }
+
+  async function startAudio() {
+    userMuted = false;
+    bgAudio.muted = false;
+    try {
+      localStorage.setItem(SOUND_KEY, "on");
+    } catch (_) {}
+    try {
+      await bgAudio.play();
+      removeUnlockListeners();
+    } catch (_) {
+      // Autoplay blocked until next user gesture
+    }
+    syncSoundUI();
+  }
+
+  function muteAudio() {
+    userMuted = true;
+    removeUnlockListeners();
+    bgAudio.pause();
+    bgAudio.muted = true;
+    try {
+      localStorage.setItem(SOUND_KEY, "off");
+    } catch (_) {}
+    syncSoundUI();
+  }
+
+  function toggleAudio() {
+    if (isSoundPlaying()) {
+      muteAudio();
+    } else {
+      startAudio();
+    }
+  }
+
+  bgAudio.addEventListener("play", syncSoundUI);
+  bgAudio.addEventListener("pause", syncSoundUI);
+  bgAudio.addEventListener("volumechange", syncSoundUI);
+
+  soundBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      toggleAudio();
+    });
+  });
+
+  syncSoundUI();
+  if (!userMuted) {
+    document.addEventListener("pointerdown", onFirstGesture);
+    document.addEventListener("keydown", onFirstGesture);
+    startAudio();
+  }
+
   // Modal helpers
   function openModal(id) {
     const el = document.getElementById(id);
@@ -130,7 +229,7 @@
     switch (cmd) {
       case "help":
         appendLine(
-          "commands: whoami | ls | veneer | titrate | beta | theme <dracula|tokyo|catppuccin|gruvbox> | privacy | support | contact | clear"
+          "commands: whoami | ls | veneer | titrate | beta | theme <dracula|tokyo|catppuccin|gruvbox> | mute | unmute | x | privacy | support | contact | clear"
         );
         break;
       case "whoami":
@@ -183,6 +282,35 @@
       case "contact":
         appendLine("email: hello@nulltty.dev · github: github.com/nuhrds01-cmd · x: @script_kiddie (https://x.com/script_kiddie)", "ok");
         break;
+      case "mute":
+        muteAudio();
+        appendLine(`sound off — muted "${TRACK_NAME}" (type "unmute" or click sound toggle)`, "ok");
+        break;
+      case "unmute":
+        startAudio();
+        appendLine(`sound on — playing "${TRACK_NAME}"`, "ok");
+        break;
+      case "sound":
+      case "audio":
+      case "music": {
+        if (arg === "off" || arg === "mute" || arg === "stop") {
+          muteAudio();
+          appendLine(`sound off — muted "${TRACK_NAME}"`, "ok");
+        } else if (arg === "on" || arg === "unmute" || arg === "play") {
+          startAudio();
+          appendLine(`sound on — playing "${TRACK_NAME}"`, "ok");
+        } else {
+          const willPlay = !isSoundPlaying();
+          toggleAudio();
+          appendLine(
+            willPlay
+              ? `sound on — playing "${TRACK_NAME}"`
+              : `sound off — muted "${TRACK_NAME}"`,
+            "ok"
+          );
+        }
+        break;
+      }
       case "clear":
         cliOutput.innerHTML = "";
         break;

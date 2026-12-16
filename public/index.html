@@ -43,6 +43,28 @@
             <span id="theme-cycle-label">gruvbox</span>
           </button>
 
+          <button
+            class="sound-toggle"
+            id="sound-toggle"
+            type="button"
+            data-sound="off"
+            aria-pressed="false"
+            aria-label="Play background track"
+            title="Background track: Midnight Access Granted"
+          >
+            <svg class="snd-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="snd-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+            <span class="sound-label">sound: off</span>
+          </button>
+
           <nav class="icon-links" aria-label="External links">
             <a
               class="icon-link"
@@ -149,7 +171,7 @@
                 id="cli-input"
                 class="cli-input"
                 type="text"
-                placeholder='type "help", "veneer", "titrate", or "theme gruvbox"...'
+                placeholder='type "help", "veneer", "titrate", "mute", or "theme gruvbox"...'
                 aria-label="Interactive terminal prompt"
               />
               <span class="kbd-hint" aria-hidden="true">/ or ⌘K</span>
