@@ -1,0 +1,13 @@
+{
+  "name": "nulltty-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy public",
+    "deploy:dry-run": "cf deploy public --dry-run"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0"
+  }
+}

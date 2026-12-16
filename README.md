@@ -8,11 +8,18 @@ Website for **Nulltty** (`nulltty.dev`) — an independent native software studi
 - `public/privacy/index.html` — App Store & Google Play privacy policy (`/privacy`).
 - `public/support/index.html` — App support and contact page (`/support`).
 - `public/404.html` — Custom 404 page.
+- `public/_headers` — Security headers for static asset responses.
 - `public/styles.css` & `public/app.js` — Shared themes, modals, and CLI behavior.
-- `src/worker.js` — Minimal Worker fallback for Cloudflare Workers Static Assets.
+- `cloudflare.config.ts` — Cloudflare Workers Static Assets configuration for `nulltty-dev`.
 
 ## Local Preview
 
 ```bash
 python3 -m http.server 8080 --directory public
 ```
+
+## Auto-Deploy to Cloudflare
+
+In **Cloudflare Dashboard → Workers & Pages → `nulltty-dev` → Settings → Build**:
+1. Connect GitHub repository `nuhrds01-cmd/nulltty-dev` (branch `main`).
+2. Set **Build command** to `npm ci` and **Deploy command** to `npx cf deploy public`.
