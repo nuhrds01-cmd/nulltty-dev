@@ -175,8 +175,13 @@
       case "support":
         window.location.href = "/support";
         break;
+      case "x":
+      case "twitter":
+        appendLine("opening https://x.com/script_kiddie ...", "ok");
+        window.open("https://x.com/script_kiddie", "_blank", "noopener,noreferrer");
+        break;
       case "contact":
-        appendLine("email: hello@nulltty.dev · github: github.com/nuhrds01-cmd · x: @script_kiddie", "ok");
+        appendLine("email: hello@nulltty.dev · github: github.com/nuhrds01-cmd · x: @script_kiddie (https://x.com/script_kiddie)", "ok");
         break;
       case "clear":
         cliOutput.innerHTML = "";
