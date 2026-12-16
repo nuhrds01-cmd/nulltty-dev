@@ -9,7 +9,7 @@
   const STORAGE_KEY = "nulltty.theme";
 
   function applyTheme(name) {
-    const valid = THEMES.includes(name) ? name : "dracula";
+    const valid = THEMES.includes(name) ? name : "gruvbox";
     document.documentElement.setAttribute("data-theme", valid);
     try {
       localStorage.setItem(STORAGE_KEY, valid);
@@ -27,7 +27,7 @@
     return valid;
   }
 
-  let initial = "dracula";
+  let initial = "gruvbox";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && THEMES.includes(saved)) initial = saved;
@@ -44,7 +44,7 @@
   if (cycleBtn) {
     cycleBtn.addEventListener("click", () => {
       const current =
-        document.documentElement.getAttribute("data-theme") || "dracula";
+        document.documentElement.getAttribute("data-theme") || "gruvbox";
       const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
       applyTheme(next);
     });
