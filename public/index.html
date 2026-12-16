@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-theme="dracula">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>nulltty.dev — Independent Native Software Studio</title>
+    <meta
+      name="description"
+      content="nulltty is an independent software studio building fast, zero-bloat native apps for iOS, Android, and macOS — including Veneer and Titrate."
+    />
+    <meta name="theme-color" content="#0d0f14" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%230d0f14' stroke='%232a2f40' stroke-width='2'/%3E%3Ctext x='6.5' y='21.5' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='15' font-weight='700' fill='%236272a4'%3E0%3C/text%3E%3Ctext x='16.5' y='21.5' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='15' font-weight='700' fill='%2350fa7b'%3Et%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" aria-label="nulltty.dev home">
+          <span class="badge-0t" aria-hidden="true"><span class="z">0</span><span class="t">t</span></span>
+          <span class="brand-name">nulltty.dev<span class="cursor" aria-hidden="true"></span></span>
+        </a>
+
+        <div class="nav-right">
+          <div class="theme-pills" role="group" aria-label="Color theme">
+            <button class="theme-btn" type="button" data-theme-pick="dracula" aria-pressed="true">dracula</button>
+            <button class="theme-btn" type="button" data-theme-pick="tokyo" aria-pressed="false">tokyo</button>
+            <button class="theme-btn" type="button" data-theme-pick="catppuccin" aria-pressed="false">catppuccin</button>
+            <button class="theme-btn" type="button" data-theme-pick="gruvbox" aria-pressed="false">gruvbox</button>
+          </div>
+
+          <button class="theme-cycle" id="theme-cycle" type="button" aria-label="Switch color theme">
+            <span>theme:</span>
+            <span id="theme-cycle-label">dracula</span>
+          </button>
+
+          <nav class="icon-links" aria-label="External links">
+            <a
+              class="icon-link"
+              href="https://github.com/nuhrds01-cmd"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub"
+              aria-label="GitHub"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+            </a>
+            <a
+              class="icon-link"
+              href="https://x.com/script_kiddie"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="X (@script_kiddie)"
+              aria-label="X"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/>
+              </svg>
+            </a>
+            <a
+              class="icon-link"
+              href="mailto:hello@nulltty.dev"
+              title="hello@nulltty.dev"
+              aria-label="Email hello@nulltty.dev"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Terminal Hero -->
+      <section class="panel" aria-label="Studio introduction">
+        <div class="panel-bar">
+          <div class="panel-dots" aria-hidden="true">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+          </div>
+          <span>tty1 — zsh — 80×24</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="prompt-line">
+            <span class="ps1">$</span>
+            <span class="cmd-text">whoami</span>
+          </div>
+
+          <h1 class="hero-title">Nulltty — independent native software studio</h1>
+          <p class="hero-sub">
+            Building fast, local-first, zero-bloat applications for iOS, Android, and macOS — with Linux and Windows utilities along for the ride.
+          </p>
+          <div class="comment-line">// whoami: nulltty.dev // reformed script kiddie</div>
+
+          <div class="os-row" aria-label="Target platforms">
+            <span class="chip primary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z"/>
+              </svg>
+              iOS &amp; macOS
+            </span>
+            <span class="chip primary">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.6 9.48 19.44 6.3a.39.39 0 0 0-.14-.53.38.38 0 0 0-.52.14l-1.86 3.21a11.43 11.43 0 0 0-9.84 0L5.22 5.91a.39.39 0 0 0-.52-.14.39.39 0 0 0-.14.53L6.4 9.48A10.8 10.8 0 0 0 1 18.25h22a10.8 10.8 0 0 0-5.4-8.77ZM7.5 14.75a1.25 1.25 0 1 1 1.25-1.25 1.25 1.25 0 0 1-1.25 1.25Zm9 0a1.25 1.25 0 1 1 1.25-1.25 1.25 1.25 0 0 1-1.25 1.25Z"/>
+              </svg>
+              Android
+            </span>
+            <span class="chip">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m4 17 6-6-6-6" />
+                <path d="M12 19h8" />
+              </svg>
+              Linux
+            </span>
+            <span class="chip">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2 3.5 11 2.2v9.3H2V3.5Zm10-1.4L22 .7v10.8H12V2.1ZM2 12.5h9v9.3L2 20.5v-8Zm10 0h10v10.8l-10-1.4v-9.4Z"/>
+              </svg>
+              Windows
+            </span>
+          </div>
+
+          <!-- Interactive terminal prompt -->
+          <div class="cli-box">
+            <div class="cli-output" id="cli-output" aria-live="polite"></div>
+            <form class="cli-form" id="cli-form" autocomplete="off">
+              <span class="ps1" aria-hidden="true">$</span>
+              <input
+                id="cli-input"
+                class="cli-input"
+                type="text"
+                placeholder='type "help", "veneer", "titrate", or "theme gruvbox"...'
+                aria-label="Interactive terminal prompt"
+              />
+              <span class="kbd-hint" aria-hidden="true">/ or ⌘K</span>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Apps Showcase -->
+      <section aria-labelledby="apps-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="apps-heading">$ ls -la ./apps</h2>
+          <span class="section-meta">2 active projects</span>
+        </div>
+
+        <div class="apps-grid">
+          <!-- Veneer -->
+          <article class="app-card">
+            <div class="panel-bar">
+              <span>┌─ veneer ───────────────────</span>
+              <span>macOS 14+</span>
+            </div>
+            <div class="app-body">
+              <div class="app-top">
+                <h3 class="app-name">Veneer</h3>
+                <span class="status-pill shipped">● SHIPPED · v1.2.0</span>
+              </div>
+              <p class="app-desc">
+                Free, open-source macOS icon changer. Preview custom app icons together in your Dock, apply them in batches, save profiles, and automatically restore icons after app updates.
+              </p>
+              <ul class="feature-list">
+                <li>Live Dock preview &amp; Before/After comparison</li>
+                <li>Batch apply + saved weekend / work profiles</li>
+                <li>Custom launchers for SIP-protected apps (Terminal, etc.)</li>
+                <li>Apple silicon &amp; Intel universal build</li>
+              </ul>
+              <div class="card-actions">
+                <a
+                  class="btn primary"
+                  href="https://github.com/nuhrds01-cmd/Veneer/releases/download/v1.2.0/Veneer-1.2.0.dmg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ↓ Download v1.2.0 (.dmg)
+                </a>
+                <a
+                  class="btn"
+                  href="https://github.com/nuhrds01-cmd/Veneer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <button class="btn" type="button" data-open-modal="modal-veneer">
+                  Release Notes
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Titrate -->
+          <article class="app-card">
+            <div class="panel-bar">
+              <span>┌─ titrate ──────────────────</span>
+              <span>Android &amp; iOS</span>
+            </div>
+            <div class="app-body">
+              <div class="app-top">
+                <h3 class="app-name">Titrate</h3>
+                <span class="status-pill beta">◐ CLOSED BETA</span>
+              </div>
+              <p class="app-desc">
+                Personal peptide tracker, reconstitution calculator, and health journal. Android builds are in active beta; iOS TestFlight is in development.
+              </p>
+              <ul class="feature-list">
+                <li>Reconstitution math: mg/mL, draw volume &amp; U-100 syringe units</li>
+                <li>42-compound reference library + personal observations</li>
+                <li>Dose log, recurring reminders &amp; health trend charts</li>
+                <li>Local-first storage · Dracula, Tokyo, Catppuccin, Gruvbox &amp; Nord</li>
+              </ul>
+              <div class="card-actions">
+                <button class="btn primary" type="button" data-open-modal="modal-titrate">
+                  Request Beta Access
+                </button>
+                <a class="btn" href="/support#titrate">
+                  Support &amp; FAQ
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Studio metadata -->
+      <section class="meta-grid" aria-label="Studio principles">
+        <div class="meta-card">
+          <div class="meta-k">// architecture</div>
+          <div class="meta-v">Native UI per OS — zero sluggish web wrappers</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-k">// privacy</div>
+          <div class="meta-v">Local-first storage, no telemetry or ad SDKs</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-k">// contact</div>
+          <div class="meta-v"><a href="mailto:hello@nulltty.dev">hello@nulltty.dev</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>sys.status: veneer v1.2.0 shipped • titrate in beta</span>
+        <div class="footer-links">
+          <a href="/privacy">privacy</a>
+          <a href="/support">support</a>
+          <a href="https://github.com/nuhrds01-cmd" target="_blank" rel="noopener noreferrer">github</a>
+          <a href="https://x.com/script_kiddie" target="_blank" rel="noopener noreferrer">@script_kiddie</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Veneer Modal -->
+    <dialog class="modal" id="modal-veneer" aria-labelledby="modal-veneer-title">
+      <div class="panel-bar">
+        <span>veneer — v1.2.0 release</span>
+        <button type="button" data-close-modal aria-label="Close modal">[x]</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-veneer-title">Veneer 1.2.0 for macOS</h3>
+        <p>
+          Free and open-source native macOS 14+ icon customizer for Apple silicon and Intel. Stage icons in a live Dock preview, save profiles, and automatically restore icons after app updates.
+        </p>
+        <div class="code-block">Direct DMG:
+https://github.com/nuhrds01-cmd/Veneer/releases/download/v1.2.0/Veneer-1.2.0.dmg
+
+Clone source:
+git clone https://github.com/nuhrds01-cmd/Veneer.git</div>
+        <div class="card-actions">
+          <a
+            class="btn primary"
+            href="https://github.com/nuhrds01-cmd/Veneer/releases/tag/v1.2.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View v1.2.0 on GitHub ↗
+          </a>
+          <button
+            class="btn"
+            type="button"
+            data-copy="git clone https://github.com/nuhrds01-cmd/Veneer.git"
+          >
+            Copy git clone
+          </button>
+          <button class="btn" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Titrate Modal -->
+    <dialog class="modal" id="modal-titrate" aria-labelledby="modal-titrate-title">
+      <div class="panel-bar">
+        <span>titrate — closed beta</span>
+        <button type="button" data-close-modal aria-label="Close modal">[x]</button>
+      </div>
+      <div class="modal-body">
+        <h3 id="modal-titrate-title">Titrate Beta Access</h3>
+        <p>
+          Titrate is in closed testing on Android with iOS TestFlight in development. Send a quick note with your platform (Android / iOS) to request an invite.
+        </p>
+        <div class="code-block">To: hello@nulltty.dev
+Subject: Titrate Beta Access
+Platform: Android (Google Play) / iOS (TestFlight)</div>
+        <div class="card-actions">
+          <a
+            class="btn primary"
+            href="mailto:hello@nulltty.dev?subject=Titrate%20Beta%20Access&body=Platform%20(Android%20%2F%20iOS)%3A%20"
+          >
+            Email hello@nulltty.dev
+          </a>
+          <button class="btn" type="button" data-copy="hello@nulltty.dev">
+            Copy Email
+          </button>
+          <button class="btn" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

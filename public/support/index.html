@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="dracula">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support — nulltty.dev</title>
+    <meta
+      name="description"
+      content="Support, troubleshooting, and contact details for Nulltty apps (Veneer and Titrate)."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%230d0f14' stroke='%232a2f40' stroke-width='2'/%3E%3Ctext x='6.5' y='21.5' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='15' font-weight='700' fill='%236272a4'%3E0%3C/text%3E%3Ctext x='16.5' y='21.5' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='15' font-weight='700' fill='%2350fa7b'%3Et%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="/" aria-label="nulltty.dev home">
+          <span class="badge-0t" aria-hidden="true"><span class="z">0</span><span class="t">t</span></span>
+          <span class="brand-name">nulltty.dev<span class="cursor" aria-hidden="true"></span></span>
+        </a>
+        <div class="nav-right">
+          <div class="theme-pills" role="group" aria-label="Color theme">
+            <button class="theme-btn" type="button" data-theme-pick="dracula" aria-pressed="true">dracula</button>
+            <button class="theme-btn" type="button" data-theme-pick="tokyo" aria-pressed="false">tokyo</button>
+            <button class="theme-btn" type="button" data-theme-pick="catppuccin" aria-pressed="false">catppuccin</button>
+            <button class="theme-btn" type="button" data-theme-pick="gruvbox" aria-pressed="false">gruvbox</button>
+          </div>
+          <a class="btn" href="/">← home</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="panel">
+        <div class="panel-bar">
+          <span>cat /support</span>
+          <span>hello@nulltty.dev</span>
+        </div>
+        <div class="panel-body prose">
+          <h1>App Support</h1>
+          <p>
+            Need help with a build, bug report, or beta invite? Email
+            <a href="mailto:hello@nulltty.dev" style="color: var(--accent)">hello@nulltty.dev</a>
+            or open an issue on GitHub for open-source projects.
+          </p>
+
+          <h2 id="veneer">Veneer (macOS 14+)</h2>
+          <ul>
+            <li>
+              <strong>Gatekeeper prompt on first launch:</strong> Current builds are ad hoc signed. Review the prompt in <em>System Settings → Privacy &amp; Security</em> to allow opening Veneer.
+            </li>
+            <li>
+              <strong>SIP-protected apps (like Terminal):</strong> Veneer creates a custom Dock launcher instead of modifying protected system bundles.
+            </li>
+            <li>
+              <strong>Issues &amp; Releases:</strong>
+              <a
+                href="https://github.com/nuhrds01-cmd/Veneer/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color: var(--cyan)"
+              >github.com/nuhrds01-cmd/Veneer/issues ↗</a>
+            </li>
+          </ul>
+
+          <h2 id="titrate">Titrate (Android &amp; iOS)</h2>
+          <ul>
+            <li>
+              <strong>Beta access:</strong> Email <a href="mailto:hello@nulltty.dev?subject=Titrate%20Beta%20Access" style="color: var(--accent)">hello@nulltty.dev</a> with your platform (Android / iOS).
+            </li>
+            <li>
+              <strong>Disclaimer:</strong> Titrate is for personal recordkeeping and education. Always consult a qualified healthcare professional for dosing and treatment decisions.
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>nulltty.dev // support</span>
+        <div class="footer-links">
+          <a href="/">home</a>
+          <a href="/privacy">privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
