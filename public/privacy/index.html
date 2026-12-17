@@ -35,6 +35,10 @@
             <button class="theme-btn" type="button" data-theme-pick="catppuccin" aria-pressed="false">catppuccin</button>
             <button class="theme-btn" type="button" data-theme-pick="gruvbox" aria-pressed="true">gruvbox</button>
           </div>
+          <button class="theme-cycle" id="theme-cycle" type="button" aria-label="Switch color theme">
+            <span>theme:</span>
+            <span id="theme-cycle-label">gruvbox</span>
+          </button>
           <button
             class="sound-toggle"
             id="sound-toggle"
@@ -86,7 +90,7 @@
 
           <h2>2. Website &amp; Support Emails</h2>
           <p>
-            <code>nulltty.dev</code> stores only your selected color theme in browser <code>localStorage</code>. If you email
+            <code>nulltty.dev</code> stores two preferences in browser <code>localStorage</code>: your selected color theme (<code>nulltty.theme</code>) and whether the background track is on (<code>nulltty.sound</code>). If you email
             <a href="mailto:hello@nulltty.dev" style="color: var(--accent)">hello@nulltty.dev</a> for support or beta access, your email address is used solely to reply to your request.
           </p>
 
