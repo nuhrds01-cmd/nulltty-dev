@@ -18,6 +18,12 @@ Website for **Nulltty** (`nulltty.dev`) — an independent native software studi
 python3 -m http.server 8080 --directory public
 ```
 
+## Patch notes
+
+- Privacy and Support can change theme on a phone. Those pages only had the theme pills, which are hidden on small screens.
+- The 404 page has the same theme switch and a mute button. It was starting the background track with no way to stop it.
+- The privacy policy names both preferences the site stores in the browser: the color theme, and whether the background track is on.
+
 ## Auto-Deploy to Cloudflare
 
 In **Cloudflare Dashboard → Workers & Pages → `nulltty-dev` → Settings → Build**:
