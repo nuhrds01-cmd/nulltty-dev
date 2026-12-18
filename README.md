@@ -21,5 +21,5 @@ python3 -m http.server 8080 --directory public
 ## Auto-Deploy to Cloudflare
 
 In **Cloudflare Dashboard → Workers & Pages → `nulltty-dev` → Settings → Build**:
-1. Connect GitHub repository `nuhrds01-cmd/nulltty-dev` (branch `main`).
+1. Connect GitHub repository `nulltty-dev/nulltty-dev` (branch `main`).
 2. Set **Build command** to `npm ci` and **Deploy command** to `npx cf deploy public`.
