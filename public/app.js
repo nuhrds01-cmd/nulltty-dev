@@ -276,11 +276,11 @@
         break;
       case "x":
       case "twitter":
-        appendLine("opening https://x.com/script_kiddie ...", "ok");
-        window.open("https://x.com/script_kiddie", "_blank", "noopener,noreferrer");
+        appendLine("opening https://x.com/nulltty ...", "ok");
+        window.open("https://x.com/nulltty", "_blank", "noopener,noreferrer");
         break;
       case "contact":
-        appendLine("email: hello@nulltty.dev · github: github.com/nuhrds01-cmd · x: @script_kiddie (https://x.com/script_kiddie)", "ok");
+        appendLine("email: hello@nulltty.dev · github: github.com/nulltty-dev · x: @nulltty (https://x.com/nulltty)", "ok");
         break;
       case "mute":
         muteAudio();
